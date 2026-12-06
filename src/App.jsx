@@ -3,11 +3,15 @@ import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 import Header from './Header.jsx'
+import Resultados from './Resultados.jsx'
+import {mock1} from './constants/users.js'
 
 function App() {
   const [query, setQuery] = useState('')
+  const [resultado, setResultado] = useState(null)
   const callServer = () => {
     console.log("CLICK");
+    setResultado(mock1.users)
   }
 
   return (
@@ -17,6 +21,8 @@ function App() {
         <h2 id="buscador">Buscador de usuarios</h2>
         <input type ="text" id="query" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Introduce el nombre del usuario" />
         <button id="buttonsearch" onClick={() => callServer()}>Buscar</button>
+
+        <Resultados/>
       </div>
       
     </>
