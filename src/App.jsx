@@ -11,6 +11,7 @@ function App() {
     <>
       <div className="App">
         <Header/>
+        <h2 id="buscador">Buscador de usuarios</h2>
       </div>
       
     </>
