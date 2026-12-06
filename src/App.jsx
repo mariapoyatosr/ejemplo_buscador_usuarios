@@ -22,7 +22,7 @@ function App() {
         <input type ="text" id="query" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Introduce el nombre del usuario" />
         <button id="buttonsearch" onClick={() => callServer()}>Buscar</button>
 
-        <Resultados resultado={resultado} />
+        {resultado && <Resultados resultado={resultado} />}
       </div>
       
     </>
