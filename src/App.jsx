@@ -6,10 +6,12 @@ import Header from './Header.jsx'
 import Resultados from './Resultados.jsx'
 import {mock1} from './constants/users.js'
 import CONFIG from "./config/config"
+import Formulario from './Formulario.jsx'
 
 function App() {
   const [query, setQuery] = useState('')
   const [resultado, setResultado] = useState(null)
+  const [error, setError] = useState(null)
   
   const callServer = async (param) => {
     
@@ -25,9 +27,12 @@ function App() {
         const response = await fetch(`${ CONFIG.server_url}${queryparams}`);
         const data = await response.json()
         console.log(data);
-        setResultado(data.users);}
+        setResultado(data.users);
+        setError(null);
+      }  
       catch(error){
       console.log(error);
+      setError({description: error.message});
       }}
       else{
       setResultado(mock1.users);
@@ -39,10 +44,10 @@ function App() {
       <div className="App">
         <Header/>
         <h2 id="buscador">Buscador de usuarios</h2>
-        <input type ="text" id="query" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Introduce el nombre del usuario" />
-        <button id="buttonsearch" onClick={() => callServer()}>Buscar</button>
+        <Formulario contenido= {query} setContenido={setQuery} callServer={callServer} />
         <button id="botonall" onClick={() => callServer("all")}> Buscar todos</button>
         {resultado && <Resultados resultado={resultado} />}
+        {error && <h1>Ha habido un error:{error.description}</h1>}
       </div>
       
     </>
